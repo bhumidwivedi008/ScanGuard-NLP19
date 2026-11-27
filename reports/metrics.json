@@ -1,0 +1,283 @@
+{
+  "model": "TF-IDF + Engineered Features + Logistic Regression",
+  "samples_total": 16633,
+  "train_samples": 13306,
+  "test_samples": 3327,
+  "class_counts": {
+    "safe": 11248,
+    "scam": 5385
+  },
+  "overall": {
+    "samples": 3327,
+    "accuracy": 0.961526901112113,
+    "precision": 0.938134810710988,
+    "recall": 0.9433611884865367,
+    "f1_score": 0.9407407407407408,
+    "confusion_matrix": [
+      [
+        2183,
+        67
+      ],
+      [
+        61,
+        1016
+      ]
+    ],
+    "classification_report": {
+      "Safe": {
+        "precision": 0.9728163992869875,
+        "recall": 0.9702222222222222,
+        "f1-score": 0.9715175789942145,
+        "support": 2250.0
+      },
+      "Scam": {
+        "precision": 0.938134810710988,
+        "recall": 0.9433611884865367,
+        "f1-score": 0.9407407407407408,
+        "support": 1077.0
+      },
+      "accuracy": 0.961526901112113,
+      "macro avg": {
+        "precision": 0.9554756049989878,
+        "recall": 0.9567917053543795,
+        "f1-score": 0.9561291598674777,
+        "support": 3327.0
+      },
+      "weighted avg": {
+        "precision": 0.9615894468083728,
+        "recall": 0.961526901112113,
+        "f1-score": 0.961554652995119,
+        "support": 3327.0
+      }
+    }
+  },
+  "by_type": {
+    "email": {
+      "samples": 2283,
+      "accuracy": 0.9583880858519492,
+      "precision": 0.9525350593311759,
+      "recall": 0.9453961456102784,
+      "f1_score": 0.9489521762493284,
+      "confusion_matrix": [
+        [
+          1305,
+          44
+        ],
+        [
+          51,
+          883
+        ]
+      ],
+      "classification_report": {
+        "Safe": {
+          "precision": 0.9623893805309734,
+          "recall": 0.9673832468495182,
+          "f1-score": 0.9648798521256932,
+          "support": 1349.0
+        },
+        "Scam": {
+          "precision": 0.9525350593311759,
+          "recall": 0.9453961456102784,
+          "f1-score": 0.9489521762493284,
+          "support": 934.0
+        },
+        "accuracy": 0.9583880858519492,
+        "macro avg": {
+          "precision": 0.9574622199310747,
+          "recall": 0.9563896962298983,
+          "f1-score": 0.9569160141875108,
+          "support": 2283.0
+        },
+        "weighted avg": {
+          "precision": 0.9583578711132726,
+          "recall": 0.9583880858519492,
+          "f1-score": 0.9583636676015913,
+          "support": 2283.0
+        }
+      }
+    },
+    "sms": {
+      "samples": 1044,
+      "accuracy": 0.9683908045977011,
+      "precision": 0.8525641025641025,
+      "recall": 0.9300699300699301,
+      "f1_score": 0.8896321070234113,
+      "confusion_matrix": [
+        [
+          878,
+          23
+        ],
+        [
+          10,
+          133
+        ]
+      ],
+      "classification_report": {
+        "Safe": {
+          "precision": 0.9887387387387387,
+          "recall": 0.974472807991121,
+          "f1-score": 0.9815539407490218,
+          "support": 901.0
+        },
+        "Scam": {
+          "precision": 0.8525641025641025,
+          "recall": 0.9300699300699301,
+          "f1-score": 0.8896321070234113,
+          "support": 143.0
+        },
+        "accuracy": 0.9683908045977011,
+        "macro avg": {
+          "precision": 0.9206514206514207,
+          "recall": 0.9522713690305256,
+          "f1-score": 0.9355930238862166,
+          "support": 1044.0
+        },
+        "weighted avg": {
+          "precision": 0.9700864657761209,
+          "recall": 0.9683908045977011,
+          "f1-score": 0.96896311486515,
+          "support": 1044.0
+        }
+      }
+    }
+  },
+  "by_source": {
+    "Phishing Email Dataset": {
+      "samples": 2259,
+      "accuracy": 0.9579459938025675,
+      "precision": 0.9517543859649122,
+      "recall": 0.9445048966267682,
+      "f1_score": 0.9481157837247406,
+      "confusion_matrix": [
+        [
+          1296,
+          44
+        ],
+        [
+          51,
+          868
+        ]
+      ],
+      "classification_report": {
+        "Safe": {
+          "precision": 0.9621380846325167,
+          "recall": 0.9671641791044776,
+          "f1-score": 0.964644585039077,
+          "support": 1340.0
+        },
+        "Scam": {
+          "precision": 0.9517543859649122,
+          "recall": 0.9445048966267682,
+          "f1-score": 0.9481157837247406,
+          "support": 919.0
+        },
+        "accuracy": 0.9579459938025675,
+        "macro avg": {
+          "precision": 0.9569462352987145,
+          "recall": 0.9558345378656229,
+          "f1-score": 0.9563801843819089,
+          "support": 2259.0
+        },
+        "weighted avg": {
+          "precision": 0.9579138176668113,
+          "recall": 0.9579459938025675,
+          "f1-score": 0.9579203847699866,
+          "support": 2259.0
+        }
+      }
+    },
+    "Starter examples": {
+      "samples": 49,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "confusion_matrix": [
+        [
+          26,
+          0
+        ],
+        [
+          0,
+          23
+        ]
+      ],
+      "classification_report": {
+        "Safe": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 26.0
+        },
+        "Scam": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 23.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 49.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 49.0
+        }
+      }
+    },
+    "UCI SMS Spam Collection": {
+      "samples": 1019,
+      "accuracy": 0.9676153091265947,
+      "precision": 0.8445945945945946,
+      "recall": 0.9259259259259259,
+      "f1_score": 0.8833922261484098,
+      "confusion_matrix": [
+        [
+          861,
+          23
+        ],
+        [
+          10,
+          125
+        ]
+      ],
+      "classification_report": {
+        "Safe": {
+          "precision": 0.9885189437428243,
+          "recall": 0.9739819004524887,
+          "f1-score": 0.9811965811965812,
+          "support": 884.0
+        },
+        "Scam": {
+          "precision": 0.8445945945945946,
+          "recall": 0.9259259259259259,
+          "f1-score": 0.8833922261484098,
+          "support": 135.0
+        },
+        "accuracy": 0.9676153091265947,
+        "macro avg": {
+          "precision": 0.9165567691687095,
+          "recall": 0.9499539131892073,
+          "f1-score": 0.9322944036724955,
+          "support": 1019.0
+        },
+        "weighted avg": {
+          "precision": 0.9694514391942366,
+          "recall": 0.9676153091265947,
+          "f1-score": 0.968239183815322,
+          "support": 1019.0
+        }
+      }
+    }
+  },
+  "dataset_sources": {
+    "Phishing Email Dataset": 11278,
+    "UCI SMS Spam Collection": 5155,
+    "Starter examples": 200
+  }
+}

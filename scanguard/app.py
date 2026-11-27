@@ -1,0 +1,73 @@
+from flask import Flask, render_template, request, jsonify, send_file
+import io, csv, json
+from .predict import predict_text, load_model
+from .explain import explain_text
+from .storage import save_scan, get_history
+from .config import METRICS_PATH, REPORTS
+from .bigru import predict_bigru
+app=Flask(__name__, template_folder="../templates", static_folder="../static", static_url_path="/static")
+
+@app.get("/")
+def index(): return render_template("index.html")
+
+@app.post("/api/scan")
+def scan():
+    data=request.get_json(silent=True) or {}; text=data.get("text","").strip()
+    if len(text)<4: return jsonify({"error":"Please enter a message with at least 4 characters."}),400
+    try:
+        model=load_model(); result=predict_text(text,model)
+        try:
+            result["bigru_prediction"] = predict_bigru(text)
+        except Exception as e:
+            result["bigru_prediction"] = {"error": str(e)}
+        result["lime_explanation"]=explain_text(text,model); save_scan(text,result)
+        return jsonify(result)
+    except FileNotFoundError as e: return jsonify({"error":str(e)}),503
+
+@app.post("/api/bulk")
+def bulk():
+    f=request.files.get("file")
+    if not f: return jsonify({"error":"Upload a CSV file."}),400
+    try:
+        rows=list(csv.DictReader(io.StringIO(f.stream.read().decode("utf-8-sig"))))
+        if not rows: return jsonify({"error":"CSV has no rows."}),400
+        model=load_model(); output=[]
+        text_col=next((k for k in rows[0] if k.lower() in {"text","message","email","body","content"}),list(rows[0])[0])
+        for row in rows:
+            result=predict_text(row.get(text_col,""),model)
+            output.append({"text":row.get(text_col,""),**result})
+        return jsonify({"count":len(output),"results":output})
+    except Exception as e: return jsonify({"error":str(e)}),400
+
+@app.get("/api/history")
+def history(): return jsonify(get_history())
+@app.get("/api/metrics")
+def metrics():
+    if not METRICS_PATH.exists(): return jsonify({"error":"Metrics not found. Run training first."}),404
+    return jsonify(json.loads(METRICS_PATH.read_text()))
+@app.get("/api/model-comparison")
+def model_comparison():
+    items = []
+    for path in [METRICS_PATH, REPORTS / "bigru_metrics.json"]:
+        if path.exists():
+            data = json.loads(path.read_text())
+            metrics = data.get("overall", data)
+            items.append({
+                "model": data.get("model", "Model"),
+                "accuracy": metrics.get("accuracy", 0),
+                "precision": metrics.get("precision", 0),
+                "recall": metrics.get("recall", 0),
+                "f1_score": metrics.get("f1_score", 0)
+            })
+    return jsonify(items)
+
+@app.get("/api/report")
+def report():
+    p=REPORTS/"confusion_matrix.png"
+    if not p.exists(): return jsonify({"error":"Report image not generated yet."}),404
+    return send_file(p,as_attachment=True,download_name="ScanGuard_Confusion_Matrix.png")
+@app.get("/api/history/download")
+def history_download():
+    from .config import HISTORY_PATH
+    if not HISTORY_PATH.exists(): return jsonify({"error":"No scans saved yet."}),404
+    return send_file(HISTORY_PATH,as_attachment=True,download_name="ScanGuard_Scan_History.csv")

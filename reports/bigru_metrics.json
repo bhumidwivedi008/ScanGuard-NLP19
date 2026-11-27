@@ -1,0 +1,24 @@
+{
+  "model": "BiGRU",
+  "accuracy": 0.9639314697926059,
+  "precision": 0.9578947368421052,
+  "recall": 0.9294336118848654,
+  "f1_score": 0.943449575871819,
+  "confusion_matrix": [
+    [
+      2206,
+      44
+    ],
+    [
+      76,
+      1001
+    ]
+  ],
+  "train_samples": 13306,
+  "test_samples": 3327,
+  "vocab_size": 15002,
+  "epochs": 5,
+  "test_size": 0.2,
+  "random_state": 42,
+  "vocabulary_built_from": "training data only"
+}

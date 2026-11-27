@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+.env
+data/raw/*
+models/*
+!models/
+!models/*.joblib
+!models/*.pt
+reports/*
+!reports/
+!reports/*.json
+!reports/*.png
+!reports/.gitkeep
