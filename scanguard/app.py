@@ -1,9 +1,10 @@
 
 from flask import Flask, render_template, request, jsonify, send_file
-import io, csv, json
+import io
+import csv
+import json
 
 from .predict import predict_text, load_model
-from .explain import explain_text
 from .storage import save_scan, get_history
 from .config import METRICS_PATH, REPORTS
 
@@ -13,6 +14,7 @@ app = Flask(
     static_folder="../static",
     static_url_path="/static"
 )
+
 
 @app.get("/")
 def index():
@@ -31,20 +33,21 @@ def scan():
         model = load_model()
         result = predict_text(text, model)
 
-        # BiGRU disabled on Render free tier to reduce memory usage
+        # Optional models disabled on Render free tier
         result["bigru_prediction"] = {
             "label": "Disabled on Render free tier",
             "scam_probability": None
         }
 
-        result["lime_explanation"] = explain_text(text, model)
-        save_scan(text, result)
+        result["lime_explanation"] = []
 
+        save_scan(text, result)
         return jsonify(result)
 
     except FileNotFoundError as e:
         return jsonify({"error": str(e)}), 503
-    except Exception as e:
+
+    except Exception:
         app.logger.exception("Scan failed")
         return jsonify({"error": "Scan failed. Please try again."}), 500
 
@@ -120,7 +123,11 @@ def report():
     if not p.exists():
         return jsonify({"error": "Report image not generated yet."}), 404
 
-    return send_file(p, as_attachment=True, download_name="ScanGuard_Confusion_Matrix.png")
+    return send_file(
+        p,
+        as_attachment=True,
+        download_name="ScanGuard_Confusion_Matrix.png"
+    )
 
 
 @app.get("/api/history/download")
@@ -130,4 +137,8 @@ def history_download():
     if not HISTORY_PATH.exists():
         return jsonify({"error": "No scans saved yet."}), 404
 
-    return send_file(HISTORY_PATH, as_attachment=True, download_name="ScanGuard_Scan_History.csv")
+    return send_file(
+        HISTORY_PATH,
+        as_attachment=True,
+        download_name="ScanGuard_Scan_History.csv"
+    )
