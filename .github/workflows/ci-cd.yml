@@ -1,4 +1,4 @@
-name: ScanGuard CI
+name: ScanGuard CI/CD
 
 on:
   push:
@@ -12,20 +12,19 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
+          cache: pip
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install Flask numpy scikit-learn joblib lime pytest
-
-      - name: Run automated tests
+          pip install -r requirements.txt pytest
+      - name: Compile source
+        run: python -m compileall -q scanguard app.py train.py train_bigru.py
+      - name: Run tests
         run: python -m pytest tests/ -v

@@ -3,4 +3,19 @@ services:
     name: scanguard
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120 app:app
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: ENABLE_BIGRU
+        value: "false"
+      - key: MAX_UPLOAD_BYTES
+        value: "2097152"
+      - key: RATE_LIMIT_STORAGE_URI
+        value: "memory://"
+      - key: GOOGLE_SAFE_BROWSING_API_KEY
+        sync: false
+      - key: VIRUSTOTAL_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false

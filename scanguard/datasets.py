@@ -1,4 +1,3 @@
-
 import csv
 import pandas as pd
 
@@ -63,6 +62,17 @@ def load_datasets(download=False):
                 sample["type"] = "sample"
 
             frames.append(sample[["text", "label", "source", "type"]])
+
+    # 3b. Load explicit hard-negative banking examples
+    hard_negative_path = DATA_SAMPLE / "banking_hard_negatives.csv"
+    if hard_negative_path.exists():
+        hard_negatives = pd.read_csv(hard_negative_path)
+        required = {"text", "label", "source", "type"}
+        if required.issubset(hard_negatives.columns):
+            hard_negatives["label"] = pd.to_numeric(hard_negatives["label"], errors="coerce")
+            hard_negatives = hard_negatives[hard_negatives["label"].isin([0, 1])]
+            frames.append(hard_negatives[["text", "label", "source", "type"]])
+            print("Hard-negative records loaded:", len(hard_negatives))
 
     if not frames:
         raise RuntimeError("No dataset loaded. Check dataset files.")

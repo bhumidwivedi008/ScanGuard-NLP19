@@ -1,8 +1,97 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ScanGuard | NLP-19</title><link rel="stylesheet" href="/static/style.css"></head><body>
-<header><div class="brand">🛡️ <span>ScanGuard</span></div><p>SMS & Email Scam Detection · NLP-19</p></header>
-<main><section class="hero"><h1>Check before you click.</h1><p>Analyze suspicious SMS, banking alerts, UPI messages or emails.</p></section>
-<div class="tabs"><button class="active" data-tab="single">Message scan</button><button data-tab="bulk">Bulk CSV</button><button data-tab="dashboard">Model & history</button></div>
-<section id="single" class="panel"><label for="message">Paste your message</label><textarea id="message" placeholder="Paste SMS, UPI alert or email here..."></textarea><div class="controls"><select id="kind"><option>SMS / UPI</option><option>Email</option></select><button id="scanBtn" class="primary">Analyze message</button></div><div id="result"></div></section>
-<section id="bulk" class="panel hidden"><h2>Bulk CSV scan</h2><p>CSV should contain a column named text, message, email, body or content (or the first column is used).</p><input id="csvFile" type="file" accept=".csv"><button id="bulkBtn" class="primary">Scan CSV</button><div id="bulkResults"></div></section>
-<section id="dashboard" class="panel hidden"><h2>Model evaluation</h2><button id="metricsBtn">Load metrics</button><div id="metrics"></div><h2>Recent scan history</h2><button id="historyBtn">Load history</button><a class="button" href="/api/history/download">Download CSV history</a><div id="history"></div></section>
-<footer><p>Educational prototype. Score is not proof of fraud. Contact your bank using its official app/number.</p></footer></main><script src="/static/script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>ScanGuard — Phishing Intelligence</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 5v6c0 5.1-3.4 9.4-8 11-4.6-1.6-8-5.9-8-11V5l8-3Zm0 3.1L7 7v4c0 3.4 2.1 6.5 5 7.8 2.9-1.3 5-4.4 5-7.8V7l-5-1.9Zm-1 3h2v5h-2v-5Zm0 7h2v2h-2v-2Z"/></svg></div><div><strong>ScanGuard</strong><span>Intelligence</span></div></div>
+    <nav class="nav-list" aria-label="Primary navigation">
+      <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span><span>Overview</span></button>
+      <button class="nav-item" data-view="scan"><span class="nav-icon">⌕</span><span>Threat Scan</span></button>
+      <button class="nav-item" data-view="bulk"><span class="nav-icon">▦</span><span>Bulk Analysis</span></button>
+      <button class="nav-item" data-view="history"><span class="nav-icon">◷</span><span>Scan History</span></button>
+      <button class="nav-item" data-view="models"><span class="nav-icon">◎</span><span>Models</span></button>
+      <button class="nav-item" data-view="feedback"><span class="nav-icon">✓</span><span>Feedback</span></button>
+      <button class="nav-item" data-view="monitoring"><span class="nav-icon">⌁</span><span>Monitoring</span></button>
+    </nav>
+    <div class="sidebar-status"><div class="status-dot"></div><div><b>System operational</b><span>Local inference active</span></div></div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+      <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbTitle">Overview</strong></div>
+      <div class="top-actions"><div class="live-chip"><span></span>Live</div><button class="icon-btn" id="refreshAll" title="Refresh dashboard">↻</button><div class="avatar">SA</div></div>
+    </header>
+
+    <main class="main-content">
+      <section class="view active" id="view-overview">
+        <div class="page-heading"><div><p class="eyebrow">SECURITY OVERVIEW</p><h1>Threat intelligence dashboard</h1></div><button class="primary-btn" data-open-view="scan"><span>＋</span> New scan</button></div>
+        <div class="metric-grid" id="overviewMetrics"><div class="metric-card skeleton"></div><div class="metric-card skeleton"></div><div class="metric-card skeleton"></div><div class="metric-card skeleton"></div></div>
+        <div class="dashboard-grid">
+          <article class="card wide-card"><div class="card-head"><div><p class="eyebrow">MODEL PERFORMANCE</p><h2>Evaluation summary</h2></div><span class="tag blue" id="modelVersion">Loading</span></div><div id="performanceChart" class="performance-chart"><div class="empty-state">Loading model metrics…</div></div></article>
+          <article class="card"><div class="card-head"><div><p class="eyebrow">INFERENCE HEALTH</p><h2>Monitoring</h2></div><span class="tag green">Live</span></div><div id="overviewMonitoring" class="health-list"><div class="empty-state">Loading monitoring…</div></div></article>
+        </div>
+        <div class="dashboard-grid lower">
+          <article class="card"><div class="card-head"><div><p class="eyebrow">FEEDBACK</p><h2>Analyst validation</h2></div><button class="text-btn" data-open-view="feedback">View all →</button></div><div id="overviewFeedback"><div class="empty-state">Loading feedback…</div></div></article>
+          <article class="card"><div class="card-head"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Latest scans</h2></div><button class="text-btn" data-open-view="history">View history →</button></div><div id="overviewHistory"><div class="empty-state">Loading history…</div></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-scan">
+        <div class="page-heading"><div><p class="eyebrow">THREAT ANALYSIS</p><h1>Message intelligence</h1></div></div>
+        <div class="scan-layout">
+          <article class="card scan-input-card"><div class="card-head"><div><p class="eyebrow">SOURCE MESSAGE</p><h2>Analyze content</h2></div><span class="tag neutral" id="charCount">0 / 10,000</span></div>
+            <label class="field-label" for="message">Message or email content</label>
+            <textarea id="message" maxlength="10000" placeholder="Paste a suspicious SMS, UPI alert, email, or Hinglish message here..."></textarea>
+            <div class="sample-actions"><button class="sample-btn" data-sample="urgent">Bank alert</button><button class="sample-btn" data-sample="hinglish">Hinglish scam</button><button class="sample-btn" data-sample="safe">Safe message</button></div>
+            <div class="scan-actions"><select id="kind" aria-label="Message type"><option>SMS / UPI</option><option>Email</option><option>Hinglish / Regional</option></select><button class="primary-btn" id="scanBtn"><span>⌕</span> Run analysis</button></div>
+          </article>
+          <article class="card scan-result-card" id="scanResult"><div class="empty-result"><div class="empty-icon">⌕</div><h2>Ready for analysis</h2><p>Submit a message to receive a risk score, indicators and model explanations.</p></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-bulk">
+        <div class="page-heading"><div><p class="eyebrow">AUTOMATED ANALYSIS</p><h1>Bulk CSV scanner</h1></div></div>
+        <article class="card upload-card"><div id="dropZone" class="drop-zone"><div class="upload-icon">⇧</div><h2>Drop a CSV file here</h2><p>UTF-8 encoded · maximum 2 MB · up to 1,000 rows</p><label class="primary-btn" for="csvFile">Choose CSV</label><input id="csvFile" type="file" accept=".csv,text/csv" hidden></div><div id="bulkProgress" class="bulk-progress hidden"><div class="progress-head"><span id="bulkStatus">Preparing analysis…</span><b id="bulkCount">0%</b></div><div class="progress-track"><span id="bulkBar"></span></div></div></article>
+        <article class="card bulk-results-card"><div class="card-head"><div><p class="eyebrow">RESULTS</p><h2 id="bulkTitle">Awaiting upload</h2></div><button class="secondary-btn" id="exportBulk" disabled>⇩ Export CSV</button></div><div id="bulkResults"><div class="empty-state">No bulk scan has been run.</div></div></article>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="page-heading"><div><p class="eyebrow">INVESTIGATION</p><h1>Scan history</h1></div><a class="secondary-btn" href="/api/history/download">⇩ Export history</a></div>
+        <article class="card"><div class="toolbar"><label class="search-box"><span>⌕</span><input id="historySearch" type="search" placeholder="Search message or classification"></label><select id="riskFilter" aria-label="Filter by risk"><option value="all">All risk levels</option><option value="High">High risk</option><option value="Medium">Medium risk</option><option value="Low">Low risk</option></select></div><div id="historyTable"><div class="empty-state">Loading scan history…</div></div></article>
+      </section>
+
+      <section class="view" id="view-models">
+        <div class="page-heading"><div><p class="eyebrow">ML OPERATIONS</p><h1>Model intelligence</h1></div><button class="secondary-btn" id="downloadReport">⇩ Confusion matrix</button></div>
+        <div class="metric-grid" id="modelMetrics"><div class="metric-card skeleton"></div><div class="metric-card skeleton"></div><div class="metric-card skeleton"></div><div class="metric-card skeleton"></div></div>
+        <div class="dashboard-grid">
+          <article class="card"><div class="card-head"><div><p class="eyebrow">COMPARISON</p><h2>Available models</h2></div></div><div id="modelComparison"><div class="empty-state">Loading models…</div></div></article>
+          <article class="card"><div class="card-head"><div><p class="eyebrow">TRAINING DETAILS</p><h2>Evaluation configuration</h2></div></div><div id="evaluationDetails"><div class="empty-state">Loading configuration…</div></div></article>
+        </div>
+        <article class="card"><div class="card-head"><div><p class="eyebrow">CONFUSION MATRIX</p><h2>Classification performance</h2></div></div><div id="confusionMatrix" class="confusion-matrix"><div class="empty-state">Loading matrix…</div></div></article>
+      </section>
+
+      <section class="view" id="view-feedback">
+        <div class="page-heading"><div><p class="eyebrow">HUMAN-IN-THE-LOOP</p><h1>Analyst feedback</h1></div></div>
+        <div class="metric-grid" id="feedbackMetrics"><div class="metric-card skeleton"></div><div class="metric-card skeleton"></div><div class="metric-card skeleton"></div></div>
+        <article class="card"><div class="card-head"><div><p class="eyebrow">VALIDATION LOG</p><h2>Recent corrections</h2></div></div><div id="feedbackTable"><div class="empty-state">Loading feedback…</div></div></article>
+      </section>
+
+      <section class="view" id="view-monitoring">
+        <div class="page-heading"><div><p class="eyebrow">SYSTEM OBSERVABILITY</p><h1>Operational monitoring</h1></div><button class="secondary-btn" id="refreshMonitoring">↻ Refresh</button></div>
+        <div class="metric-grid" id="monitoringMetrics"><div class="metric-card skeleton"></div><div class="metric-card skeleton"></div><div class="metric-card skeleton"></div><div class="metric-card skeleton"></div></div>
+        <div class="dashboard-grid"><article class="card"><div class="card-head"><div><p class="eyebrow">LATENCY</p><h2>Inference performance</h2></div></div><div id="latencyPanel"><div class="empty-state">Loading latency…</div></div></article><article class="card"><div class="card-head"><div><p class="eyebrow">DATA QUALITY</p><h2>Drift status</h2></div></div><div id="driftPanel"><div class="empty-state">Loading drift status…</div></div></article></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="/static/script.js"></script>
+</body>
+</html>

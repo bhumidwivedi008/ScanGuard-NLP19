@@ -1,134 +1,165 @@
-# ScanGuard — NLP-19 Scam & Phishing Message Detector
+# ScanGuard — Advanced Multi-Signal Phishing Intelligence Platform
 
-A modular, student-friendly project that analyzes SMS, UPI-related messages and email text for scam/phishing indicators.
+ScanGuard combines calibrated text classification, engineered security features, URL/domain intelligence, Hinglish and Unicode analysis, LIME/SHAP-style explanations, analyst feedback, SQL persistence and monitoring.
 
-## Features
-- TF-IDF (unigrams + bigrams) with Logistic Regression baseline
-- Numerical feature engineering: URL count, raw-IP links, HTTP links, risky TLDs, urgency, credential requests, money language, threat language, digit/uppercase ratios, etc.
-- BiGRU deep-learning model (`train_bigru.py`), also used in live single-message scans
-- LIME text explanation
-- Risk estimate, rule-based suspicious phrases, and highlighted indicators
-- CSV batch scan, scan history CSV, model metrics and confusion matrix
-- Flask frontend/backend, separated into modules
+## Core stack
 
-## Quick start (Windows)
-1. Extract the ZIP.
-2. Open the `ScanGuard_NLP19` folder in VS Code.
-3. Run `setup.bat` (installs baseline and PyTorch dependencies).
-4. Run `train.bat` OR in VS Code terminal:
-   ```powershell
-   .\venv\Scripts\Activate.ps1
-   python train.py
-   ```
-   Training uses the labelled datasets supplied in the `data/raw/` and `data/sample/` folders. Automatic dataset downloading is not implemented.
-5. Run `run.bat` or `python app.py`.
-6. Open http://127.0.0.1:5000
+- Flask and Gunicorn
+- TF-IDF + engineered features + calibrated Logistic Regression
+- Optional existing BiGRU, enabled only with `ENABLE_BIGRU=true`
+- LIME and SHAP LinearExplainer for feature explanations
+- SQLAlchemy with SQLite locally and PostgreSQL through `DATABASE_URL`
+- Flask-Limiter
+- Domain/DNS analysis and optional Google Safe Browsing/VirusTotal checks
+- GitHub Actions, Docker and Render configuration
 
-## BiGRU training and live scanning
-The setup script installs the deep-learning requirements, including PyTorch. To install them separately:
-```powershell
+## Start on Windows
+
+```bat
+setup.bat
+python train.py
+run.bat
+```
+
+Open `http://127.0.0.1:5000`.
+
+## Training and evaluation
+
+```bat
+python train.py
+```
+
+Training uses real local datasets from `data/raw/`, performs an 80/20 stratified split and prints five-fold cross-validation results. It saves:
+
+- `models/tfidf_logistic.joblib`
+- `reports/metrics.json`
+- `reports/confusion_matrix.png`
+- `reports/evaluation_curves.json`
+
+The report includes accuracy, precision, recall, F1, ROC-AUC, PR-AUC, Brier score, confusion matrix, classification report, source/type slices and cross-validation fold results.
+
+## Optional BiGRU
+
+The existing BiGRU is not enabled by default because it can exceed low-memory Render deployments. To train and explicitly enable it:
+
+```bat
 pip install -r requirements-deep.txt
 python train_bigru.py
+set ENABLE_BIGRU=true
+python app.py
 ```
-The live single-message scan returns predictions from both TF-IDF and BiGRU. Bulk CSV scanning currently uses TF-IDF. Retraining BiGRU saves `models/bigru.pt` and `reports/bigru_metrics.json`. CPU training is supported; GPU is used automatically if available.
 
-## Dataset information
-- UCI SMS Spam Collection: `data/raw/uci_sms/SMSSpamCollection`; labels `ham=0`, `spam=1`.
-- Labelled phishing email dataset: `data/raw/clean_phishing_emails.csv`; labels `legitimate=0`, `phishing=1`.
-- Starter examples: `data/sample/starter_messages.csv`.
-- All required training datasets are expected to be present locally. Automatic downloading is not implemented.
+When enabled, the ensemble uses fitted F1 scores from `reports/metrics.json` and `reports/bigru_metrics.json` as model weights. If the artifact or PyTorch runtime is unavailable, prediction continues with the TF-IDF model. It is not silently replaced with fake predictions.
 
-## CSV batch format
-Use a column named `text`, `message`, `email`, `body`, or `content`. If none is found, the first column is used.
+## Database
+
+The default database is `sqlite:///reports/scanguard.db`. Set a PostgreSQL URL to use PostgreSQL:
+
+```text
+DATABASE_URL=postgresql://user:password@host/database
+```
+
+At startup, existing `reports/scan_history.csv` rows are migrated once. CSV export remains available.
+
+## External threat intelligence
+
+Threat providers are optional. Configure environment variables:
+
+```text
+GOOGLE_SAFE_BROWSING_API_KEY=...
+VIRUSTOTAL_API_KEY=...
+```
+
+If no key is configured, the API returns a real `not_configured` status. It never generates fake malicious matches. Provider calls have short timeouts and only extracted URLs are sent.
+
+## Security configuration
+
+```text
+MAX_UPLOAD_BYTES=2097152
+RATE_LIMIT_DEFAULT=100 per minute
+RATE_LIMIT_SCAN=30 per minute
+RATE_LIMIT_BULK=5 per minute
+RATE_LIMIT_FEEDBACK=20 per minute
+RATE_LIMIT_STORAGE_URI=memory://
+DECISION_THRESHOLD=0.4417
+```
+
+The application includes security headers, request-size limits, row limits, CSV validation, rate limiting and sanitized error responses.
 
 ## API endpoints
-- `POST /api/scan` JSON: `{ "text": "message here" }`
-- `POST /api/bulk` file upload: CSV
-- `GET /api/metrics`
-- `GET /api/history`
-- `GET /api/history/download`
-- `GET /api/report` confusion matrix image
 
-## Notes / limitations
-- A probability is a model score, not a guarantee. The training sample is a mixed corpus and may not represent modern scams or local language messages.
-- SMS spam is not identical to phishing; the project groups suspicious spam/scam content for the assignment's binary classification.
-- LIME is an explanation of the trained model's local behavior, not proof that a phrase is malicious.
-- This project is an educational prototype. Do not click suspicious links or share OTP/PINs; verify through official bank apps and contact details.
+- `GET /` — advanced dashboard
+- `POST /api/scan` — single message intelligence scan
+- `POST /api/bulk` — UTF-8 CSV scan, maximum 1000 rows and 2 MB
+- `POST /api/feedback` — analyst correction
+- `GET /api/feedback` — recent feedback
+- `GET /api/feedback/summary` — feedback accuracy summary
+- `GET /api/history` — recent database history
+- `GET /api/history/download` — CSV history export
+- `GET /api/metrics` — detailed training/evaluation report
+- `GET /api/model-comparison` — available model metrics
+- `GET /api/monitoring` — latency, errors and prediction monitoring
+- `GET /api/report` — confusion matrix download
 
-## Project layout
+## Premium cybersecurity dashboard
+
+The frontend is a responsive dark-navy analyst workspace with:
+
+- Sidebar navigation and overview, threat scan, bulk, history, model, feedback and monitoring views
+- Real held-out model metrics and monitoring telemetry
+- Safe, Suspicious and Malicious risk presentation
+- LIME and SHAP/linear contribution tabs
+- URL/domain and threat-provider evidence
+- Searchable/filterable history
+- Drag-and-drop bulk CSV scanning with progress and export
+- Responsive desktop, tablet and mobile layouts
+- Loading, empty, success and error states
+
+All charts and dashboard values are populated by `/api/metrics`, `/api/monitoring`, `/api/history`, `/api/feedback`, `/api/model-comparison` and `/api/scan`. No decorative chart uses invented data.
+
+## Docker
+
+```bat
+docker build -t scanguard-nlp19 .
+docker run --rm -p 5000:5000 -e PORT=5000 scanguard-nlp19
 ```
-scanguard/       dataset loading, features, training, prediction, explainability, storage, Flask routes
-static/         CSS and frontend JavaScript
-templates/      web page
-models/         trained model artifact (generated)
-reports/        metrics/history/confusion matrix (generated)
-data/sample/    included starter examples
-data/raw/       downloaded datasets (generated)
+
+Docker remains deployable without PyTorch. Enable the optional BiGRU only in a memory-sized worker/container.
+
+## Render
+
+`render.yaml` uses one Gunicorn worker and two threads, keeps BiGRU disabled and disables external provider calls until keys are configured. SQLite storage is ephemeral on Render. Use `DATABASE_URL` with managed PostgreSQL for persistent data.
+
+## Tests
+
+```bat
+python -m unittest discover -s tests -v
+python -m pytest tests -v
 ```
 
-## Assignment requirement checklist
-- [x] TF-IDF + feature engineering
-- [x] Logistic Regression baseline classifier
-- [x] BiGRU model code and separate training/evaluation (optional install)
-- [x] LIME explanations (dependency included; explanation endpoint used by UI)
-- [x] SMS and email text paths in app
-- [x] Scam risk probability and suspicious-phrase indicators
-- [x] Precision, recall, F1, accuracy, confusion matrix
-- [x] Real-time web checker and bulk CSV upload
-- [x] Downloadable scan-history CSV
-- [x] Modular Python files and frontend/backend
+## Known limitations
 
-## Quick test
-After installing requirements, run:
-```powershell
-python -m unittest discover -s tests
+- External threat reputation cannot work without provider keys or network access.
+- URL redirect/DNS checks are evidence, not definitive malware verdicts.
+- Hinglish detection is rule-assisted and must be retrained with representative Hinglish data for production accuracy.
+- SHAP is integrated using exact linear feature contributions for the Logistic Regression pipeline; it is not a transformer SHAP implementation.
+- Redis, GPU inference and enterprise sandbox detonation are intentionally outside the lightweight default deployment.
+- Free Render memory and CPU remain constrained; transformer and OCR workloads require a dedicated worker or external inference service.
+
+## Banking false-positive hardening
+
+ScanGuard now combines the calibrated text model with contextual safe/malicious evidence:
+
+- Legitimate evidence: official application, no-action-required language, successful payments, refunded/credited transactions, and explicit OTP/PIN non-sharing notices.
+- Malicious evidence: credential requests, account threats, urgency, payment fees, and action-link combinations.
+- Isolated words such as `bank`, `account`, `payment`, `statement`, `OTP` and `PIN` are not highlighted or treated as proof by themselves.
+- The live score is only context-adjusted when safe evidence is present without malicious evidence.
+
+Training includes `data/sample/banking_hard_negatives.csv`. Dedicated evaluation is saved to `reports/context_regression.json` and can be rerun with:
+
+```bat
+python -m scanguard.context_eval
 ```
-## Dataset Requirements
 
-The training loader expects these local files:
-
-- `data/raw/uci_sms/SMSSpamCollection`
-- `data/raw/clean_phishing_emails.csv`
-- `data/sample/starter_messages.csv`
-
-UCI SMS labels: ham = 0, spam = 1.
-Email labels: legitimate = 0, phishing = 1.
-
-The datasets must be placed in these paths before training. Automatic dataset downloading is not implemented.
-
-## BiGRU Model Note
-
-The BiGRU model is trained and evaluated separately using `python train_bigru.py`.
-
-It saves `models/bigru.pt` and `reports/bigru_metrics.json`.
-
-The current Flask web application's live scanning endpoint uses the TF-IDF model. BiGRU is not integrated into live scanning.
-
-## Recorded Evaluation Results
-
-TF-IDF model:
-- Accuracy: 96.15%
-- Precision: 93.81%
-- Recall: 94.34%
-- F1-score: 94.07%
-
-BiGRU model:
-- Accuracy: 96.39%
-- Precision: 95.79%
-- Recall: 92.94%
-- F1-score: 94.34%
-
-Both models use the same cleaned dataset, stratified 80/20 train-test split, test_size=0.20 and random_state=42. The BiGRU vocabulary is built using training data only. Both models were evaluated on 3,327 test samples.
-
-## Limitations
-
-- Model scores are estimates, not guaranteed real-world probabilities.
-- SMS spam is not identical to financial fraud or phishing.
-- The datasets may not represent all modern scams or regional languages.
-- LIME explains local model behavior; it does not prove malicious intent.
-- ScanGuard is an educational prototype, not a replacement for bank security systems.
-
-## Automated Tests
-
-Run `python -m unittest discover -s tests -v` to execute the test suite.
+The automated suite includes legitimate banking, payment, OTP, delivery and transaction examples plus genuine phishing examples containing similar keywords.
 

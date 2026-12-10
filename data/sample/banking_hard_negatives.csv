@@ -1,0 +1,35 @@
+text,label,source,type
+"Your monthly bank statement is available in the official mobile application. No action is required.",0,Hard-negative notifications,sms
+"Your monthly bank statement is ready. Open the official banking app to view.",0,Hard-negative notifications,sms
+"Card payment was declined. Please check your bank's official application.",0,Hard-negative notifications,sms
+"₹499 debited from your account for Bookstore. Check the official app.",0,Hard-negative notifications,sms
+"UPI payment ₹499 to Bookstore completed successfully.",0,Hard-negative notifications,sms
+"Salary of ₹150 has been credited to your account.",0,Hard-negative notifications,sms
+"Refund ₹499 has been returned to the original payment method.",0,Hard-negative notifications,email
+"Bill payment of ₹150 received. Thank you for using our service.",0,Hard-negative notifications,email
+"OTP 834302 for ABC Bank login. Do not share this code.",0,Hard-negative notifications,sms
+"Bank login alert: a new device signed in. Review activity in the official app; no action is required.",0,Hard-negative notifications,sms
+"Your transaction was successful. No OTP or PIN is required to complete this notification.",0,Hard-negative notifications,sms
+"Payment receipt is available in your account. Thank you for using the official application.",0,Hard-negative notifications,email
+"Your account password changed successfully. Contact official support if unexpected.",0,Hard-negative notifications,email
+"A pending card payment is waiting. Manage it in the official app. We will never ask for an OTP.",0,Hard-negative notifications,sms
+"Your card payment was processed successfully. No further action is needed.",0,Hard-negative notifications,sms
+"The package is out for delivery. Track it through the courier's official application.",0,Hard-negative notifications,sms
+"Your subscription renews next month. Manage it in the app.",0,Hard-negative notifications,email
+"Reminder: your appointment is scheduled for tomorrow.",0,Hard-negative notifications,email
+"Your purchase is confirmed. The receipt is available in your account.",0,Hard-negative notifications,sms
+"We could not complete one delivery payment. Review the details in the official merchant app.",0,Hard-negative notifications,email
+"URGENT: ICICI account blocked. Verify OTP now at http://192.168.10.5/secure.",1,Hard-negative phishing,email
+"Bank support: share OTP 411807 to cancel a suspicious transaction.",1,Hard-negative phishing,sms
+"Your account is suspended. Click immediately and enter your PIN to unlock.",1,Hard-negative phishing,sms
+"You won a 1500 reward. Pay a processing fee now to receive it.",1,Hard-negative phishing,email
+"Final warning: your bank account will be closed unless you verify login and OTP at http://bank-verify.xyz.",1,Hard-negative phishing,email
+"Your monthly bank statement is ready. Verify your PIN at http://statement-alert.top to view.",1,Hard-negative phishing,email
+"Payment of ₹499 failed. Send your UPI PIN immediately to http://upi-alert.xyz/reversal.",1,Hard-negative phishing,sms
+"OTP delivery: forward the code we sent to cancel the transaction on your account.",1,Hard-negative phishing,sms
+"Transaction blocked for security. Share your card number and OTP to reactivate it.",1,Hard-negative phishing,sms
+"Lottery winner! Confirm bank account and identity at http://upi-refund.top/claim.",1,Hard-negative phishing,email
+"KYC expires today. Update bank account details using https://bank-kyc.click/update.",1,Hard-negative phishing,sms
+"Salary credit on hold. Pay a verification fee to receive the payment.",1,Hard-negative phishing,email
+"Refund pending. Enter OTP and debit card PIN now to unlock the transfer.",1,Hard-negative phishing,sms
+"Your mobile recharge payment is blocked. Click http://pay-reversal.work/confirm and send OTP.",1,Hard-negative phishing,sms

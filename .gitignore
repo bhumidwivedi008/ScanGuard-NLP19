@@ -1,14 +1,28 @@
 venv/
+node_modules/
 __pycache__/
 *.pyc
+.pytest_cache/
+test-results/
+playwright-report/
 .env
-data/raw/*
-models/*
-!models/
-!models/*.joblib
-!models/*.pt
+.env.*
+!.env.example
+*.zip
+
+# Runtime data and generated artifacts
 reports/*
 !reports/
 !reports/*.json
 !reports/*.png
 !reports/.gitkeep
+
+# Trained models: keep supported model artifacts only
+models/*
+!models/
+!models/*.joblib
+!models/*.pt
+
+# Raw datasets are large/local; include sample datasets explicitly
+# by not ignoring data/sample in this block
+data/raw/*

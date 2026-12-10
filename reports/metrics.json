@@ -1,205 +1,302 @@
 {
-  "model": "TF-IDF + Engineered Features + Logistic Regression",
-  "samples_total": 16633,
-  "train_samples": 13306,
-  "test_samples": 3327,
+  "model": "Calibrated TF-IDF + Engineered Features + Logistic Regression",
+  "model_version": "tfidf-logistic-calibrated-v1",
+  "training_seed": 42,
+  "test_size": 0.2,
+  "calibration": "sigmoid",
+  "calibration_cv": 3,
+  "samples_total": 16655,
+  "train_samples": 13324,
+  "test_samples": 3331,
   "class_counts": {
-    "safe": 11248,
-    "scam": 5385
+    "safe": 11258,
+    "scam": 5397
   },
-  "overall": {
-    "samples": 3327,
-    "accuracy": 0.961526901112113,
-    "precision": 0.938134810710988,
-    "recall": 0.9433611884865367,
-    "f1_score": 0.9407407407407408,
+  "dataset_sources": {
+    "Phishing Email Dataset": 11278,
+    "UCI SMS Spam Collection": 5155,
+    "Starter examples": 200,
+    "Hard-negative phishing": 12,
+    "Hard-negative notifications": 10
+  },
+  "default_threshold": {
+    "samples": 3331,
+    "accuracy": 0.9639747823476433,
+    "precision": 0.9485500467726847,
+    "recall": 0.9397590361445783,
+    "f1_score": 0.9441340782122905,
+    "roc_auc": 0.992142089330131,
+    "pr_auc": 0.9802724422569281,
+    "brier_score": 0.028471723992722773,
     "confusion_matrix": [
       [
-        2183,
-        67
+        2197,
+        55
       ],
       [
-        61,
-        1016
+        65,
+        1014
       ]
     ],
     "classification_report": {
       "Safe": {
-        "precision": 0.9728163992869875,
-        "recall": 0.9702222222222222,
-        "f1-score": 0.9715175789942145,
-        "support": 2250.0
+        "precision": 0.9712643678160919,
+        "recall": 0.9755772646536413,
+        "f1-score": 0.9734160389898094,
+        "support": 2252.0
       },
       "Scam": {
-        "precision": 0.938134810710988,
-        "recall": 0.9433611884865367,
-        "f1-score": 0.9407407407407408,
-        "support": 1077.0
+        "precision": 0.9485500467726847,
+        "recall": 0.9397590361445783,
+        "f1-score": 0.9441340782122905,
+        "support": 1079.0
       },
-      "accuracy": 0.961526901112113,
+      "accuracy": 0.9639747823476433,
       "macro avg": {
-        "precision": 0.9554756049989878,
-        "recall": 0.9567917053543795,
-        "f1-score": 0.9561291598674777,
-        "support": 3327.0
+        "precision": 0.9599072072943884,
+        "recall": 0.9576681503991098,
+        "f1-score": 0.95877505860105,
+        "support": 3331.0
       },
       "weighted avg": {
-        "precision": 0.9615894468083728,
-        "recall": 0.961526901112113,
-        "f1-score": 0.961554652995119,
-        "support": 3327.0
+        "precision": 0.9639065916510255,
+        "recall": 0.9639747823476433,
+        "f1-score": 0.9639308286388809,
+        "support": 3331.0
       }
+    }
+  },
+  "overall": {
+    "samples": 3331,
+    "accuracy": 0.9645752026418493,
+    "precision": 0.9444958371877891,
+    "recall": 0.9462465245597775,
+    "f1_score": 0.9453703703703704,
+    "roc_auc": 0.992142089330131,
+    "pr_auc": 0.9802724422569281,
+    "brier_score": 0.028471723992722773,
+    "confusion_matrix": [
+      [
+        2192,
+        60
+      ],
+      [
+        58,
+        1021
+      ]
+    ],
+    "classification_report": {
+      "Safe": {
+        "precision": 0.9742222222222222,
+        "recall": 0.9733570159857904,
+        "f1-score": 0.9737894269213683,
+        "support": 2252.0
+      },
+      "Scam": {
+        "precision": 0.9444958371877891,
+        "recall": 0.9462465245597775,
+        "f1-score": 0.9453703703703704,
+        "support": 1079.0
+      },
+      "accuracy": 0.9645752026418493,
+      "macro avg": {
+        "precision": 0.9593590297050056,
+        "recall": 0.9598017702727839,
+        "f1-score": 0.9595798986458693,
+        "support": 3331.0
+      },
+      "weighted avg": {
+        "precision": 0.9645930509666973,
+        "recall": 0.9645752026418493,
+        "f1-score": 0.9645837343309971,
+        "support": 3331.0
+      }
+    }
+  },
+  "optimized_threshold": 0.4644431097075154,
+  "optimized_threshold_crossvalidated_f1": 0.9453703703703704,
+  "cross_validation": {
+    "test_accuracy": {
+      "mean": 0.9554938615914226,
+      "std": 0.0026804901958746765,
+      "folds": [
+        0.9575984990619137,
+        0.9557223264540338,
+        0.9579737335834897,
+        0.95046904315197,
+        0.9557057057057057
+      ]
+    },
+    "test_precision": {
+      "mean": 0.9484949162136399,
+      "std": 0.005228483482796744,
+      "folds": [
+        0.9550970873786407,
+        0.947242206235012,
+        0.9476190476190476,
+        0.9399038461538461,
+        0.9526123936816525
+      ]
+    },
+    "test_recall": {
+      "mean": 0.9122269430496546,
+      "std": 0.005512729726126916,
+      "folds": [
+        0.9119351100811124,
+        0.9143518518518519,
+        0.9212962962962963,
+        0.9050925925925926,
+        0.9084588644264194
+      ]
+    },
+    "test_f1": {
+      "mean": 0.9299955285349404,
+      "std": 0.004217212447926225,
+      "folds": [
+        0.9330171902786011,
+        0.9305064782096584,
+        0.9342723004694836,
+        0.9221698113207547,
+        0.930011862396204
+      ]
+    },
+    "test_roc_auc": {
+      "mean": 0.9887467774997478,
+      "std": 0.0006617426500255388,
+      "folds": [
+        0.9893204794981243,
+        0.987811555308779,
+        0.9886245038764473,
+        0.9883353126863677,
+        0.9896420361290206
+      ]
+    },
+    "test_pr_auc": {
+      "mean": 0.9755118306873642,
+      "std": 0.0040085551383787265,
+      "folds": [
+        0.9797169489447073,
+        0.971977240084823,
+        0.9706736188297164,
+        0.9745895846817546,
+        0.9806017608958202
+      ]
     }
   },
   "by_type": {
     "email": {
-      "samples": 2283,
-      "accuracy": 0.9583880858519492,
-      "precision": 0.9525350593311759,
-      "recall": 0.9453961456102784,
-      "f1_score": 0.9489521762493284,
+      "samples": 2282,
+      "accuracy": 0.962751971954426,
+      "precision": 0.9598698481561823,
+      "recall": 0.9485530546623794,
+      "f1_score": 0.954177897574124,
+      "roc_auc": 0.9915701122740278,
+      "pr_auc": 0.9831060417056059,
+      "brier_score": 0.0304308296863291,
       "confusion_matrix": [
         [
-          1305,
-          44
+          1312,
+          37
         ],
         [
-          51,
-          883
+          48,
+          885
         ]
       ],
       "classification_report": {
         "Safe": {
-          "precision": 0.9623893805309734,
-          "recall": 0.9673832468495182,
-          "f1-score": 0.9648798521256932,
+          "precision": 0.9647058823529412,
+          "recall": 0.9725722757598221,
+          "f1-score": 0.9686231081579919,
           "support": 1349.0
         },
         "Scam": {
-          "precision": 0.9525350593311759,
-          "recall": 0.9453961456102784,
-          "f1-score": 0.9489521762493284,
-          "support": 934.0
+          "precision": 0.9598698481561823,
+          "recall": 0.9485530546623794,
+          "f1-score": 0.954177897574124,
+          "support": 933.0
         },
-        "accuracy": 0.9583880858519492,
+        "accuracy": 0.962751971954426,
         "macro avg": {
-          "precision": 0.9574622199310747,
-          "recall": 0.9563896962298983,
-          "f1-score": 0.9569160141875108,
-          "support": 2283.0
+          "precision": 0.9622878652545617,
+          "recall": 0.9605626652111008,
+          "f1-score": 0.9614005028660579,
+          "support": 2282.0
         },
         "weighted avg": {
-          "precision": 0.9583578711132726,
-          "recall": 0.9583880858519492,
-          "f1-score": 0.9583636676015913,
-          "support": 2283.0
+          "precision": 0.9627286606589991,
+          "recall": 0.962751971954426,
+          "f1-score": 0.9627171565914937,
+          "support": 2282.0
         }
       }
     },
     "sms": {
-      "samples": 1044,
-      "accuracy": 0.9683908045977011,
-      "precision": 0.8525641025641025,
-      "recall": 0.9300699300699301,
-      "f1_score": 0.8896321070234113,
+      "samples": 1049,
+      "accuracy": 0.9685414680648237,
+      "precision": 0.8553459119496856,
+      "recall": 0.9315068493150684,
+      "f1_score": 0.8918032786885246,
+      "roc_auc": 0.9936968097210213,
+      "pr_auc": 0.9682541412421608,
+      "brier_score": 0.024209875381846085,
       "confusion_matrix": [
         [
-          878,
+          880,
           23
         ],
         [
           10,
-          133
+          136
         ]
       ],
       "classification_report": {
         "Safe": {
-          "precision": 0.9887387387387387,
-          "recall": 0.974472807991121,
-          "f1-score": 0.9815539407490218,
-          "support": 901.0
+          "precision": 0.9887640449438202,
+          "recall": 0.9745293466223699,
+          "f1-score": 0.9815950920245399,
+          "support": 903.0
         },
         "Scam": {
-          "precision": 0.8525641025641025,
-          "recall": 0.9300699300699301,
-          "f1-score": 0.8896321070234113,
-          "support": 143.0
+          "precision": 0.8553459119496856,
+          "recall": 0.9315068493150684,
+          "f1-score": 0.8918032786885246,
+          "support": 146.0
         },
-        "accuracy": 0.9683908045977011,
+        "accuracy": 0.9685414680648237,
         "macro avg": {
-          "precision": 0.9206514206514207,
-          "recall": 0.9522713690305256,
-          "f1-score": 0.9355930238862166,
-          "support": 1044.0
+          "precision": 0.9220549784467529,
+          "recall": 0.9530180979687192,
+          "f1-score": 0.9366991853565323,
+          "support": 1049.0
         },
         "weighted avg": {
-          "precision": 0.9700864657761209,
-          "recall": 0.9683908045977011,
-          "f1-score": 0.96896311486515,
-          "support": 1044.0
+          "precision": 0.9701948863002132,
+          "recall": 0.9685414680648237,
+          "f1-score": 0.9690978520368771,
+          "support": 1049.0
         }
       }
     }
   },
   "by_source": {
-    "Phishing Email Dataset": {
-      "samples": 2259,
-      "accuracy": 0.9579459938025675,
-      "precision": 0.9517543859649122,
-      "recall": 0.9445048966267682,
-      "f1_score": 0.9481157837247406,
-      "confusion_matrix": [
-        [
-          1296,
-          44
-        ],
-        [
-          51,
-          868
-        ]
-      ],
-      "classification_report": {
-        "Safe": {
-          "precision": 0.9621380846325167,
-          "recall": 0.9671641791044776,
-          "f1-score": 0.964644585039077,
-          "support": 1340.0
-        },
-        "Scam": {
-          "precision": 0.9517543859649122,
-          "recall": 0.9445048966267682,
-          "f1-score": 0.9481157837247406,
-          "support": 919.0
-        },
-        "accuracy": 0.9579459938025675,
-        "macro avg": {
-          "precision": 0.9569462352987145,
-          "recall": 0.9558345378656229,
-          "f1-score": 0.9563801843819089,
-          "support": 2259.0
-        },
-        "weighted avg": {
-          "precision": 0.9579138176668113,
-          "recall": 0.9579459938025675,
-          "f1-score": 0.9579203847699866,
-          "support": 2259.0
-        }
-      }
-    },
-    "Starter examples": {
-      "samples": 49,
+    "Hard-negative notifications": {
+      "samples": 1,
       "accuracy": 1.0,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1_score": 1.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "roc_auc": null,
+      "pr_auc": null,
+      "brier_score": 0.0005715738941594707,
       "confusion_matrix": [
         [
-          26,
+          1,
           0
         ],
         [
           0,
-          23
+          0
         ]
       ],
       "classification_report": {
@@ -207,77 +304,216 @@
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 26.0
+          "support": 1.0
         },
         "Scam": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1-score": 1.0,
-          "support": 23.0
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
         },
         "accuracy": 1.0,
         "macro avg": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1-score": 1.0,
-          "support": 49.0
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 1.0
         },
         "weighted avg": {
           "precision": 1.0,
           "recall": 1.0,
           "f1-score": 1.0,
-          "support": 49.0
+          "support": 1.0
+        }
+      }
+    },
+    "Hard-negative phishing": {
+      "samples": 3,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": null,
+      "pr_auc": null,
+      "brier_score": 0.004284750566131803,
+      "confusion_matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "classification_report": {
+        "Safe": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Scam": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 3.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1-score": 0.5,
+          "support": 3.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 3.0
+        }
+      }
+    },
+    "Phishing Email Dataset": {
+      "samples": 2263,
+      "accuracy": 0.962439239946973,
+      "precision": 0.9593852908891328,
+      "recall": 0.9479392624728851,
+      "f1_score": 0.9536279323513366,
+      "roc_auc": 0.9914882052924534,
+      "pr_auc": 0.9828279240558851,
+      "brier_score": 0.030632988490184476,
+      "confusion_matrix": [
+        [
+          1304,
+          37
+        ],
+        [
+          48,
+          874
+        ]
+      ],
+      "classification_report": {
+        "Safe": {
+          "precision": 0.9644970414201184,
+          "recall": 0.9724086502609992,
+          "f1-score": 0.9684366877088748,
+          "support": 1341.0
+        },
+        "Scam": {
+          "precision": 0.9593852908891328,
+          "recall": 0.9479392624728851,
+          "f1-score": 0.9536279323513366,
+          "support": 922.0
+        },
+        "accuracy": 0.962439239946973,
+        "macro avg": {
+          "precision": 0.9619411661546255,
+          "recall": 0.9601739563669421,
+          "f1-score": 0.9610323100301057,
+          "support": 2263.0
+        },
+        "weighted avg": {
+          "precision": 0.9624143927283073,
+          "recall": 0.962439239946973,
+          "f1-score": 0.9624032487165415,
+          "support": 2263.0
+        }
+      }
+    },
+    "Starter examples": {
+      "samples": 44,
+      "accuracy": 0.9318181818181818,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1_score": 0.9230769230769231,
+      "roc_auc": 0.9829059829059829,
+      "pr_auc": 0.9765704771187229,
+      "brier_score": 0.060269191094060766,
+      "confusion_matrix": [
+        [
+          23,
+          3
+        ],
+        [
+          0,
+          18
+        ]
+      ],
+      "classification_report": {
+        "Safe": {
+          "precision": 1.0,
+          "recall": 0.8846153846153846,
+          "f1-score": 0.9387755102040817,
+          "support": 26.0
+        },
+        "Scam": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1-score": 0.9230769230769231,
+          "support": 18.0
+        },
+        "accuracy": 0.9318181818181818,
+        "macro avg": {
+          "precision": 0.9285714285714286,
+          "recall": 0.9423076923076923,
+          "f1-score": 0.9309262166405023,
+          "support": 44.0
+        },
+        "weighted avg": {
+          "precision": 0.9415584415584416,
+          "recall": 0.9318181818181818,
+          "f1-score": 0.9323533609247896,
+          "support": 44.0
         }
       }
     },
     "UCI SMS Spam Collection": {
-      "samples": 1019,
-      "accuracy": 0.9676153091265947,
-      "precision": 0.8445945945945946,
-      "recall": 0.9259259259259259,
-      "f1_score": 0.8833922261484098,
+      "samples": 1020,
+      "accuracy": 0.9705882352941176,
+      "precision": 0.863013698630137,
+      "recall": 0.9264705882352942,
+      "f1_score": 0.8936170212765957,
+      "roc_auc": 0.9942773489486293,
+      "pr_auc": 0.9711129176131709,
+      "brier_score": 0.022403519051706736,
       "confusion_matrix": [
         [
-          861,
-          23
+          864,
+          20
         ],
         [
           10,
-          125
+          126
         ]
       ],
       "classification_report": {
         "Safe": {
-          "precision": 0.9885189437428243,
-          "recall": 0.9739819004524887,
-          "f1-score": 0.9811965811965812,
+          "precision": 0.988558352402746,
+          "recall": 0.9773755656108597,
+          "f1-score": 0.9829351535836177,
           "support": 884.0
         },
         "Scam": {
-          "precision": 0.8445945945945946,
-          "recall": 0.9259259259259259,
-          "f1-score": 0.8833922261484098,
-          "support": 135.0
+          "precision": 0.863013698630137,
+          "recall": 0.9264705882352942,
+          "f1-score": 0.8936170212765957,
+          "support": 136.0
         },
-        "accuracy": 0.9676153091265947,
+        "accuracy": 0.9705882352941176,
         "macro avg": {
-          "precision": 0.9165567691687095,
-          "recall": 0.9499539131892073,
-          "f1-score": 0.9322944036724955,
-          "support": 1019.0
+          "precision": 0.9257860255164415,
+          "recall": 0.9519230769230769,
+          "f1-score": 0.9382760874301067,
+          "support": 1020.0
         },
         "weighted avg": {
-          "precision": 0.9694514391942366,
-          "recall": 0.9676153091265947,
-          "f1-score": 0.968239183815322,
-          "support": 1019.0
+          "precision": 0.9718190652330648,
+          "recall": 0.9705882352941176,
+          "f1-score": 0.9710260692760148,
+          "support": 1020.0
         }
       }
     }
-  },
-  "dataset_sources": {
-    "Phishing Email Dataset": 11278,
-    "UCI SMS Spam Collection": 5155,
-    "Starter examples": 200
   }
 }

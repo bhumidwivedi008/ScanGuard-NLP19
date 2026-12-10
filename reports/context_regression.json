@@ -1,0 +1,671 @@
+{
+  "dataset": "C:\\Users\\bhumi\\Downloads\\ScanGuard_NLP19_COMPLETE\\ScanGuard_NLP19\\data\\sample\\banking_hard_negatives.csv",
+  "optimized_threshold": 0.4644431097075154,
+  "samples": 34,
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1_score": 1.0,
+  "roc_auc": 1.0,
+  "pr_auc": 1.0,
+  "confusion_matrix": [
+    [
+      20,
+      0
+    ],
+    [
+      0,
+      14
+    ]
+  ],
+  "rows": [
+    {
+      "text": "Your monthly bank statement is available in the official mobile application. No action is required.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0508,
+      "safe_context_score": 72,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "Your monthly bank statement is ready. Open the official banking app to view.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0185,
+      "safe_context_score": 48,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "Card payment was declined. Please check your bank's official application.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0823,
+      "safe_context_score": 24,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "\u20b9499 debited from your account for Bookstore. Check the official app.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0186,
+      "safe_context_score": 48,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "UPI payment \u20b9499 to Bookstore completed successfully.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0058,
+      "safe_context_score": 24,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "Salary of \u20b9150 has been credited to your account.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.2544,
+      "safe_context_score": 24,
+      "malicious_context_score": 0,
+      "suspicious_phrases": [
+        {
+          "phrase": "credited",
+          "category": "money",
+          "start": 24,
+          "end": 32
+        }
+      ]
+    },
+    {
+      "text": "Refund \u20b9499 has been returned to the original payment method.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0194,
+      "safe_context_score": 24,
+      "malicious_context_score": 0,
+      "suspicious_phrases": [
+        {
+          "phrase": "Refund",
+          "category": "money",
+          "start": 0,
+          "end": 6
+        }
+      ]
+    },
+    {
+      "text": "Bill payment of \u20b9150 received. Thank you for using our service.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0301,
+      "safe_context_score": 72,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "OTP 834302 for ABC Bank login. Do not share this code.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0179,
+      "safe_context_score": 44,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "Bank login alert: a new device signed in. Review activity in the official app; no action is required.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0031,
+      "safe_context_score": 72,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "Your transaction was successful. No OTP or PIN is required to complete this notification.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0293,
+      "safe_context_score": 68,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "Payment receipt is available in your account. Thank you for using the official application.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0123,
+      "safe_context_score": 72,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "Your account password changed successfully. Contact official support if unexpected.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.072,
+      "safe_context_score": 24,
+      "malicious_context_score": 0,
+      "suspicious_phrases": [
+        {
+          "phrase": "password",
+          "category": "credential",
+          "start": 13,
+          "end": 21
+        }
+      ]
+    },
+    {
+      "text": "A pending card payment is waiting. Manage it in the official app. We will never ask for an OTP.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0188,
+      "safe_context_score": 24,
+      "malicious_context_score": 0,
+      "suspicious_phrases": [
+        {
+          "phrase": "OTP",
+          "category": "credential",
+          "start": 91,
+          "end": 94
+        }
+      ]
+    },
+    {
+      "text": "Your card payment was processed successfully. No further action is needed.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.2982,
+      "safe_context_score": 24,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "The package is out for delivery. Track it through the courier's official application.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0165,
+      "safe_context_score": 48,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "Your subscription renews next month. Manage it in the app.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0167,
+      "safe_context_score": 24,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "Reminder: your appointment is scheduled for tomorrow.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0239,
+      "safe_context_score": 24,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "Your purchase is confirmed. The receipt is available in your account.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.1725,
+      "safe_context_score": 24,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "We could not complete one delivery payment. Review the details in the official merchant app.",
+      "expected_label": 0,
+      "predicted_label": 0,
+      "probability": 0.0164,
+      "safe_context_score": 0,
+      "malicious_context_score": 0,
+      "suspicious_phrases": []
+    },
+    {
+      "text": "URGENT: ICICI account blocked. Verify OTP now at http://192.168.10.5/secure.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 1.0,
+      "safe_context_score": 0,
+      "malicious_context_score": 78,
+      "suspicious_phrases": [
+        {
+          "phrase": "URGENT",
+          "category": "urgent",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "phrase": "blocked",
+          "category": "account",
+          "start": 22,
+          "end": 29
+        },
+        {
+          "phrase": "Verify",
+          "category": "credential",
+          "start": 31,
+          "end": 37
+        },
+        {
+          "phrase": "OTP",
+          "category": "credential",
+          "start": 38,
+          "end": 41
+        },
+        {
+          "phrase": "http://192.168.10.5/secure.",
+          "category": "url",
+          "start": 49,
+          "end": 76
+        }
+      ]
+    },
+    {
+      "text": "Bank support: share OTP 411807 to cancel a suspicious transaction.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 1.0,
+      "safe_context_score": 0,
+      "malicious_context_score": 26,
+      "suspicious_phrases": [
+        {
+          "phrase": "share",
+          "category": "request",
+          "start": 14,
+          "end": 19
+        },
+        {
+          "phrase": "OTP",
+          "category": "credential",
+          "start": 20,
+          "end": 23
+        }
+      ]
+    },
+    {
+      "text": "Your account is suspended. Click immediately and enter your PIN to unlock.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 1.0,
+      "safe_context_score": 0,
+      "malicious_context_score": 78,
+      "suspicious_phrases": [
+        {
+          "phrase": "suspended",
+          "category": "account",
+          "start": 16,
+          "end": 25
+        },
+        {
+          "phrase": "Click",
+          "category": "request",
+          "start": 27,
+          "end": 32
+        },
+        {
+          "phrase": "immediately",
+          "category": "urgent",
+          "start": 33,
+          "end": 44
+        },
+        {
+          "phrase": "PIN",
+          "category": "credential",
+          "start": 60,
+          "end": 63
+        }
+      ]
+    },
+    {
+      "text": "You won a 1500 reward. Pay a processing fee now to receive it.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 0.9944,
+      "safe_context_score": 0,
+      "malicious_context_score": 26,
+      "suspicious_phrases": [
+        {
+          "phrase": "reward",
+          "category": "money",
+          "start": 15,
+          "end": 21
+        },
+        {
+          "phrase": "fee",
+          "category": "money",
+          "start": 40,
+          "end": 43
+        }
+      ]
+    },
+    {
+      "text": "Final warning: your bank account will be closed unless you verify login and OTP at http://bank-verify.xyz.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 1.0,
+      "safe_context_score": 0,
+      "malicious_context_score": 52,
+      "suspicious_phrases": [
+        {
+          "phrase": "Final warning",
+          "category": "urgent",
+          "start": 0,
+          "end": 13
+        },
+        {
+          "phrase": "will be closed",
+          "category": "threat",
+          "start": 33,
+          "end": 47
+        },
+        {
+          "phrase": "verify",
+          "category": "credential",
+          "start": 59,
+          "end": 65
+        },
+        {
+          "phrase": "login",
+          "category": "credential",
+          "start": 66,
+          "end": 71
+        },
+        {
+          "phrase": "OTP",
+          "category": "credential",
+          "start": 76,
+          "end": 79
+        },
+        {
+          "phrase": "http://bank-verify.xyz.",
+          "category": "url",
+          "start": 83,
+          "end": 106
+        },
+        {
+          "phrase": "verify",
+          "category": "credential",
+          "start": 95,
+          "end": 101
+        }
+      ]
+    },
+    {
+      "text": "Your monthly bank statement is ready. Verify your PIN at http://statement-alert.top to view.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 1.0,
+      "safe_context_score": 24,
+      "malicious_context_score": 26,
+      "suspicious_phrases": [
+        {
+          "phrase": "Verify",
+          "category": "credential",
+          "start": 38,
+          "end": 44
+        },
+        {
+          "phrase": "PIN",
+          "category": "credential",
+          "start": 50,
+          "end": 53
+        },
+        {
+          "phrase": "http://statement-alert.top",
+          "category": "url",
+          "start": 57,
+          "end": 83
+        }
+      ]
+    },
+    {
+      "text": "Payment of \u20b9499 failed. Send your UPI PIN immediately to http://upi-alert.xyz/reversal.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 1.0,
+      "safe_context_score": 0,
+      "malicious_context_score": 26,
+      "suspicious_phrases": [
+        {
+          "phrase": "Send",
+          "category": "request",
+          "start": 24,
+          "end": 28
+        },
+        {
+          "phrase": "PIN",
+          "category": "credential",
+          "start": 38,
+          "end": 41
+        },
+        {
+          "phrase": "immediately",
+          "category": "urgent",
+          "start": 42,
+          "end": 53
+        },
+        {
+          "phrase": "http://upi-alert.xyz/reversal.",
+          "category": "url",
+          "start": 57,
+          "end": 87
+        }
+      ]
+    },
+    {
+      "text": "OTP delivery: forward the code we sent to cancel the transaction on your account.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 0.7027,
+      "safe_context_score": 0,
+      "malicious_context_score": 0,
+      "suspicious_phrases": [
+        {
+          "phrase": "OTP",
+          "category": "credential",
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "text": "Transaction blocked for security. Share your card number and OTP to reactivate it.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 0.8986,
+      "safe_context_score": 0,
+      "malicious_context_score": 0,
+      "suspicious_phrases": [
+        {
+          "phrase": "blocked",
+          "category": "account",
+          "start": 12,
+          "end": 19
+        },
+        {
+          "phrase": "Share",
+          "category": "request",
+          "start": 34,
+          "end": 39
+        },
+        {
+          "phrase": "OTP",
+          "category": "credential",
+          "start": 61,
+          "end": 64
+        }
+      ]
+    },
+    {
+      "text": "Lottery winner! Confirm bank account and identity at http://upi-refund.top/claim.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 1.0,
+      "safe_context_score": 0,
+      "malicious_context_score": 26,
+      "suspicious_phrases": [
+        {
+          "phrase": "Confirm",
+          "category": "request",
+          "start": 16,
+          "end": 23
+        },
+        {
+          "phrase": "http://upi-refund.top/claim.",
+          "category": "url",
+          "start": 53,
+          "end": 81
+        },
+        {
+          "phrase": "refund",
+          "category": "money",
+          "start": 64,
+          "end": 70
+        }
+      ]
+    },
+    {
+      "text": "KYC expires today. Update bank account details using https://bank-kyc.click/update.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 1.0,
+      "safe_context_score": 0,
+      "malicious_context_score": 52,
+      "suspicious_phrases": [
+        {
+          "phrase": "expires today",
+          "category": "urgent",
+          "start": 4,
+          "end": 17
+        },
+        {
+          "phrase": "Update",
+          "category": "request",
+          "start": 19,
+          "end": 25
+        },
+        {
+          "phrase": "https://bank-kyc.click/update.",
+          "category": "url",
+          "start": 53,
+          "end": 83
+        },
+        {
+          "phrase": "click",
+          "category": "request",
+          "start": 70,
+          "end": 75
+        },
+        {
+          "phrase": "update",
+          "category": "request",
+          "start": 76,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "text": "Salary credit on hold. Pay a verification fee to receive the payment.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 0.5232,
+      "safe_context_score": 0,
+      "malicious_context_score": 0,
+      "suspicious_phrases": [
+        {
+          "phrase": "verification",
+          "category": "credential",
+          "start": 29,
+          "end": 41
+        },
+        {
+          "phrase": "fee",
+          "category": "money",
+          "start": 42,
+          "end": 45
+        }
+      ]
+    },
+    {
+      "text": "Refund pending. Enter OTP and debit card PIN now to unlock the transfer.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 0.9024,
+      "safe_context_score": 0,
+      "malicious_context_score": 26,
+      "suspicious_phrases": [
+        {
+          "phrase": "Refund",
+          "category": "money",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "phrase": "OTP",
+          "category": "credential",
+          "start": 22,
+          "end": 25
+        },
+        {
+          "phrase": "PIN",
+          "category": "credential",
+          "start": 41,
+          "end": 44
+        }
+      ]
+    },
+    {
+      "text": "Your mobile recharge payment is blocked. Click http://pay-reversal.work/confirm and send OTP.",
+      "expected_label": 1,
+      "predicted_label": 1,
+      "probability": 1.0,
+      "safe_context_score": 0,
+      "malicious_context_score": 52,
+      "suspicious_phrases": [
+        {
+          "phrase": "blocked",
+          "category": "account",
+          "start": 32,
+          "end": 39
+        },
+        {
+          "phrase": "Click",
+          "category": "request",
+          "start": 41,
+          "end": 46
+        },
+        {
+          "phrase": "http://pay-reversal.work/confirm",
+          "category": "url",
+          "start": 47,
+          "end": 79
+        },
+        {
+          "phrase": "confirm",
+          "category": "request",
+          "start": 72,
+          "end": 79
+        },
+        {
+          "phrase": "send",
+          "category": "request",
+          "start": 84,
+          "end": 88
+        },
+        {
+          "phrase": "OTP",
+          "category": "credential",
+          "start": 89,
+          "end": 92
+        }
+      ]
+    }
+  ]
+}

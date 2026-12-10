@@ -1,0 +1,27 @@
+{
+  "name": "scanguard_nlp19",
+  "version": "1.0.0",
+  "description": "ScanGuard combines calibrated text classification, engineered security features, URL/domain intelligence, Hinglish and Unicode analysis, LIME/SHAP-style explanations, analyst feedback, SQL persistence and monitoring.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bhumidwivedi008/ScanGuard-NLP19.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/bhumidwivedi008/ScanGuard-NLP19/issues"
+  },
+  "homepage": "https://github.com/bhumidwivedi008/ScanGuard-NLP19#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
