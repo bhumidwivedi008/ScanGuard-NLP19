@@ -16,6 +16,9 @@ reports/*
 !reports/*.json
 !reports/*.png
 !reports/.gitkeep
+reports/scanguard.db
+reports/scanguard.db-*
+reports/scan_history.csv
 
 # Trained models: keep supported model artifacts only
 models/*

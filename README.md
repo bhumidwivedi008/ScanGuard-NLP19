@@ -130,6 +130,43 @@ Docker remains deployable without PyTorch. Enable the optional BiGRU only in a m
 
 `render.yaml` uses one Gunicorn worker and two threads, keeps BiGRU disabled and disables external provider calls until keys are configured. SQLite storage is ephemeral on Render. Use `DATABASE_URL` with managed PostgreSQL for persistent data.
 
+## Clean installation and runtime data
+
+```bat
+setup.bat
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe train.py
+.\venv\Scripts\python.exe app.py
+```
+
+Open `http://127.0.0.1:5000`. The final archive excludes runtime history and database records. SQLite creates `reports/scanguard.db` automatically on first use. `reports/scan_history.csv` is preserved as a header-only backward-compatible export/migration file and may grow with application use.
+
+Both runtime files are intentionally ignored by Git:
+
+```text
+reports/scanguard.db
+reports/scanguard.db-*
+reports/scan_history.csv
+```
+
+Do not commit real production scans or feedback unless explicitly approved.
+
+## Verification
+
+```bat
+python -m unittest discover -s tests -v
+python -m compileall -q app.py scanguard tests
+python -m scanguard.context_eval
+```
+
+For browser interaction tests, install the optional Node test dependency and run:
+
+```bat
+npm install --save-dev @playwright/test
+npx playwright install chromium
+npx playwright test tests/dashboard.e2e.spec.js tests/dashboard.resilience.spec.js
+```
+
 ## Tests
 
 ```bat
